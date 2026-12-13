@@ -41,21 +41,24 @@
         </label>
       </div>
       <form class="filters" aria-controls="results" aria-label="Фильтры">
-        <select class="form-select" name="type" aria-label="Тип тренировки">
-          <option value="">Тип тренировки</option>
+        <div class="filter"><label for="type">Тип тренировки</label>
+        <select class="form-select" name="type" id="type">
+          <option value="">Все типы</option>
           <option>Силовая</option><option>Общая подготовка</option>
           <option>Кардио</option><option>Мобильность</option>
-        </select>
-        <select class="form-select" name="level" aria-label="Уровень">
-          <option value="">Уровень</option>
+        </select></div>
+        <div class="filter"><label for="level">Уровень</label>
+        <select class="form-select" name="level" id="level">
+          <option value="">Все уровни</option>
           <option>Начальный</option><option>Средний</option><option>Продвинутый</option>
-        </select>
-        <select class="form-select" name="duration" aria-label="Длительность">
-          <option value="">Длительность</option>
+        </select></div>
+        <div class="filter"><label for="duration">Длительность</label>
+        <select class="form-select" name="duration" id="duration">
+          <option value="">Любая</option>
           <option value="short">До 20 мин</option>
           <option value="medium">21–30 мин</option>
           <option value="long">Больше 30 мин</option>
-        </select>
+        </select></div>
         <button type="reset" class="reset">Сбросить</button>
       </form>
       <div class="library">

@@ -96,7 +96,9 @@ main { margin: calc(1.55 * var(--unit)) 2% 2.4rem; }
 .search input::placeholder { color: #a7a7a7; }
 .filters { margin: 0 .5% calc(1.92 * var(--unit)); gap: 1.5%; }
 .filters select, .reset { font-size: max(15px, calc(1.1 * var(--unit))); }
-.filters select { width: 20.3%; padding: .39em 2.35em .39em 1.05em; background-position: right 1em center; background-size: 19px 15px; border-radius: .45em; }
+.filter { position: relative; width: 20.3%; }
+.filter label { position: absolute; top: -.75em; left: 1em; background: #090909; color: var(--muted); font-size: .78rem; padding: 0 .4em; }
+.filters select { width: 100%; padding: .39em 2.35em .39em 1.05em; background-position: right 1em center; background-size: 19px 15px; border-radius: .45em; }
 .reset { margin-left: 1.2%; color: #ccc; text-decoration: underline; text-underline-offset: .15em; }
 
 .library { display: grid; grid-template-columns: 63% 1fr; gap: 1.8%; }
@@ -153,7 +155,7 @@ main { margin: calc(1.55 * var(--unit)) 2% 2.4rem; }
 
 @media (min-width: 900px) and (max-width: 1180px) {
   .library { grid-template-columns: 57% 1fr; }
-  .filters select { width: 23%; }
+  .filter { width: 23%; }
   .caption .details { font-size: 12px; }
   .details span:not(:last-child)::after { margin: 0 .45em; }
   .thumb { width: 29%; }
@@ -178,7 +180,8 @@ main { margin: calc(1.55 * var(--unit)) 2% 2.4rem; }
   h1, .feature h2 { font-size: clamp(26px, 6vw, 42px); }
   .heading { flex-wrap: wrap; margin: 0 0 .7rem; }
   .search { width: 100%; }
-  .filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: .6rem; margin: 0 0 1.25rem; }
+  .filters { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 1rem .6rem; margin: 1.2rem 0 1.25rem; }
+  .filter { width: 100%; }
   .filters select { width: 100%; font-size: 14px; padding-left: .65rem; padding-right: 1.8rem; background-position: right .55em center; }
   .reset { text-align: center; min-height: 42px; }
   .library { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -299,3 +302,12 @@ button:disabled { opacity: .65; cursor: progress; }
 @media (forced-colors: active) {
   [aria-pressed="true"], [aria-current="page"] { outline: 2px solid Highlight; }
 }
+
+.feature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #000b, #0007 36%, transparent 85%);
+  z-index: -1;
+}
+.cover { z-index: -2; }

@@ -12,7 +12,7 @@ let saving = false;
 
 function notify(text) {
   $('.toast-body').textContent = text;
-  bootstrap.Toast.getOrCreateInstance($('.toast'), { delay: 1900 }).show();
+  bootstrap.Toast.getOrCreateInstance($('.toast'), { delay: 3000, animation: false }).show();
 }
 
 async function saveChange(button, path, method) {
@@ -101,6 +101,7 @@ function filterCatalog() {
   if (!items.includes(selected)) selected = items[0];
   showFeature(selected);
   $('#results').innerHTML = items.map(item => row(item, true)).join('');
+  for (const button of document.querySelectorAll('[data-pick]')) button.onclick = pickWorkout;
 }
 
 filters.addEventListener('change', filterCatalog);
@@ -112,9 +113,8 @@ filters.addEventListener('reset', () => {
   requestAnimationFrame(filterCatalog);
 });
 
-$('#results').addEventListener('click', event => {
-  const button = event.target.closest('[data-pick]');
-  if (!button) return;
+function pickWorkout(event) {
+  const button = event.currentTarget;
   selected = workout(button.dataset.pick);
   $('#results [aria-pressed="true"][data-pick]').setAttribute('aria-pressed', false);
   button.setAttribute('aria-pressed', true);
@@ -122,7 +122,7 @@ $('#results').addEventListener('click', event => {
   if (matchMedia('(max-width: 899px)').matches) {
     $('#feature').scrollIntoView({ block: 'nearest' });
   }
-});
+}
 
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-save]');
