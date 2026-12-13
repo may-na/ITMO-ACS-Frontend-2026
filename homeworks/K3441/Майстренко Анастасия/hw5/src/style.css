@@ -1,0 +1,21 @@
+:root { --ink: #141811; --paper: #f5f6ef; --lime: #d7fd00; }
+body { color: var(--ink); background: var(--paper); font-family: Arial, sans-serif; }
+header { background: var(--ink); color: white; padding: 1.15rem 0; font-weight: 600; }
+header strong { color: var(--lime); font: italic 900 1.5rem/1 Arial, sans-serif; letter-spacing: -.05em; }
+.container { max-width: 1180px; padding-inline: 5%; }
+h1, h2, h3 { font-weight: 750; letter-spacing: -.04em; }
+h1 { margin: 3rem 0 2.4rem; font-size: clamp(2.4rem, 5vw, 4.5rem); }
+h2 { font-size: 1.45rem; border-top: 2px solid; padding-top: 1rem; margin-bottom: 1.6rem; }
+h2 span { color: #59604e; margin-left: .4rem; font-weight: 400; }
+h3 { font-size: 1.35rem; margin-bottom: 1rem; }
+label { font-weight: 600; margin-bottom: .35rem; }
+input { margin-bottom: 1.25rem; }
+.form-control { border-color: #9c9f96; padding: .8rem; }
+.form-control:focus, .btn:focus-visible { box-shadow: none; outline: 3px solid #576d00; outline-offset: 2px; }
+.btn { padding: .85rem; background: var(--lime); color: var(--ink); font-weight: bold; }
+.btn:hover { background: var(--ink); color: white; }
+.card { border: 1px solid #d5dacd; border-radius: .8rem; overflow-wrap: anywhere; }
+.card-body { padding: 1.4rem; }
+.card p { color: #3e4538; white-space: pre-wrap; line-height: 1.55; }
+section { padding-bottom: 3rem; }
+@media (max-width: 440px) { header span { font-size: .85rem; } }
