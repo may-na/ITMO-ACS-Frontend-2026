@@ -8,7 +8,6 @@
   <title>Тренировки · Пульс</title>
   <link rel="icon" href="images/mark.png">
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
-  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="vendor/bootstrap.bundle.min.js"></script>
   <script defer src="js/api.js"></script>
@@ -25,7 +24,7 @@
       <a href="#journal">Журнал</a>
     </nav>
     <div class="account">
-      <a href="#saved" aria-label="Избранное" title="Избранное"><i class="bi bi-bookmark" aria-hidden="true"></i></a>
+      <a href="#saved" aria-label="Избранное" title="Избранное"><svg class="icon icon-bookmark" aria-hidden="true" focusable="false"><use href="images/icons.svg#bookmark"></use></svg></a>
       <button id="theme" type="button" aria-label="Тёмная тема"></button>
       <a id="profile" href="#login">Войти</a>
     </div>
@@ -38,7 +37,7 @@
         <h1 id="catalog-title">Выбери тренировку</h1>
         <label class="search">
           <span class="visually-hidden">Поиск тренировок</span>
-          <i class="bi bi-search" aria-hidden="true"></i>
+          <svg class="icon icon-search" aria-hidden="true" focusable="false"><use href="images/icons.svg#search"></use></svg>
           <input type="search" class="form-control" placeholder="Поиск" aria-controls="results">
         </label>
       </div>

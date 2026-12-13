@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-const icon = name => `<i class="bi bi-${name}" aria-hidden="true"></i>`;
+const icon = name => `<svg class="icon icon-${name}" aria-hidden="true" focusable="false"><use href="images/icons.svg#${name}"></use></svg>`;
 const workout = id => workouts.find(item => item.id === id);
 const search = $('.search input');
 const filters = $('.filters');
