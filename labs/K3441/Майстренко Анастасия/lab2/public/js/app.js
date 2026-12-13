@@ -243,7 +243,9 @@ function renderPlan() {
     <div class="my-4">${browse}</div>
     <h2>История занятий</h2>
     ${history.length ? `<ul class="list-unstyled history">${history.join('')}</ul>` : '<p>Пока нет завершённых тренировок.</p>'}
+    <section class="forecast"></section>
     </div>`;
+  renderForecast($('.forecast'));
 }
 
 function renderProfile() {
