@@ -283,8 +283,6 @@ video, .article-photo, .reading img { background: #111; width: 100%; aspect-rati
 .auth input { margin-top: .35rem; }
 .auth .actions { justify-content: space-between; }
 #page .auth [role=alert] { color: var(--error); margin-top: 1rem; }
-.modal-content { background-color: var(--field); }
-.modal-content p { margin: 1rem 0 1.5rem; }
 @media (max-width: 767px) {
   .auth { display: block; }
   .auth-photo { display: none; }
