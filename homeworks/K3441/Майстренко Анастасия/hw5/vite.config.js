@@ -6,8 +6,9 @@ import { copyFileSync, existsSync } from 'node:fs'
 function notesApi(server) {
   if (!existsSync('db.json')) copyFileSync('db.seed.json', 'db.json')
   const router = jsonServer.router('db.json')
-  server.middlewares.use('/api', jsonServer.bodyParser)
-  server.middlewares.use('/api', router)
+  const app = jsonServer.create()
+  app.use(jsonServer.bodyParser, router)
+  server.middlewares.use('/api', app)
 }
 
 export default defineConfig({
