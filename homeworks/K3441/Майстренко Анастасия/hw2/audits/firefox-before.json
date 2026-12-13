@@ -1,0 +1,1295 @@
+{
+  "type": "completed",
+  "ancestries": [
+    [
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible41",
+          "role": "form",
+          "name": "Фильтры",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible48",
+            "role": "combobox",
+            "name": "Тип тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible49",
+            "role": "combobox",
+            "name": "Уровень",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible50",
+            "role": "combobox",
+            "name": "Длительность",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible51",
+            "role": "button",
+            "name": "Сбросить",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible38",
+          "role": "region",
+          "name": "Выбери тренировку",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 5,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible39",
+            "role": "heading",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible40",
+            "role": "label",
+            "name": "Поиск тренировок Поиск",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible41",
+            "role": "form",
+            "name": "Фильтры",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible42",
+            "role": "article",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 6,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible43",
+            "role": "region",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 3,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible23",
+          "role": "main",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible38",
+            "role": "region",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 5,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible20",
+          "role": "document",
+          "name": "Тренировки · Пульс",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible21",
+            "role": "link",
+            "name": "К содержанию",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible22",
+            "role": "banner",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible23",
+            "role": "main",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible24",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible41",
+          "role": "form",
+          "name": "Фильтры",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible48",
+            "role": "combobox",
+            "name": "Тип тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible49",
+            "role": "combobox",
+            "name": "Уровень",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible50",
+            "role": "combobox",
+            "name": "Длительность",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible51",
+            "role": "button",
+            "name": "Сбросить",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible38",
+          "role": "region",
+          "name": "Выбери тренировку",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 5,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible39",
+            "role": "heading",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible40",
+            "role": "label",
+            "name": "Поиск тренировок Поиск",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible41",
+            "role": "form",
+            "name": "Фильтры",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible42",
+            "role": "article",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 6,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible43",
+            "role": "region",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 3,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible23",
+          "role": "main",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible38",
+            "role": "region",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 5,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible20",
+          "role": "document",
+          "name": "Тренировки · Пульс",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible21",
+            "role": "link",
+            "name": "К содержанию",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible22",
+            "role": "banner",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible23",
+            "role": "main",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible24",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible41",
+          "role": "form",
+          "name": "Фильтры",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible48",
+            "role": "combobox",
+            "name": "Тип тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible49",
+            "role": "combobox",
+            "name": "Уровень",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible50",
+            "role": "combobox",
+            "name": "Длительность",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": {
+                "score": "WARNING",
+                "issue": "FORM_NO_VISIBLE_NAME"
+              }
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible51",
+            "role": "button",
+            "name": "Сбросить",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible38",
+          "role": "region",
+          "name": "Выбери тренировку",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 5,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible39",
+            "role": "heading",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible40",
+            "role": "label",
+            "name": "Поиск тренировок Поиск",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible41",
+            "role": "form",
+            "name": "Фильтры",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible42",
+            "role": "article",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 6,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible43",
+            "role": "region",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 3,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible23",
+          "role": "main",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible38",
+            "role": "region",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 5,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible20",
+          "role": "document",
+          "name": "Тренировки · Пульс",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible21",
+            "role": "link",
+            "name": "К содержанию",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible22",
+            "role": "banner",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible23",
+            "role": "main",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible24",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible70",
+          "role": "heading",
+          "name": "Сила всего тела",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible75",
+            "role": "text leaf",
+            "name": "Сила всего тела",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": {
+                "min": 1.8163738445116422,
+                "max": 19.44438762191921,
+                "color": [
+                  250,
+                  250,
+                  250,
+                  1
+                ],
+                "backgroundColorMin": [
+                  185,
+                  189,
+                  189,
+                  1
+                ],
+                "backgroundColorMax": [
+                  4,
+                  6,
+                  8,
+                  1
+                ],
+                "isLargeText": true,
+                "score": "FAIL",
+                "scoreMin": "FAIL",
+                "scoreMax": "AAA"
+              },
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible42",
+          "role": "article",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 6,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible69",
+            "role": "text leaf",
+            "name": "СИЛОВАЯ",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": {
+                "min": 17.013371585803785,
+                "max": 18.99578895360234,
+                "color": [
+                  250,
+                  250,
+                  250,
+                  1
+                ],
+                "backgroundColorMin": [
+                  19,
+                  25,
+                  27,
+                  1
+                ],
+                "backgroundColorMax": [
+                  5,
+                  11,
+                  11,
+                  1
+                ],
+                "isLargeText": false,
+                "score": "AAA",
+                "scoreMin": "AAA",
+                "scoreMax": "AAA"
+              },
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible70",
+            "role": "heading",
+            "name": "Сила всего тела",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible71",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible72",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible73",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible74",
+            "role": "link",
+            "name": "Начать тренировку «Сила всего тела»",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible38",
+          "role": "region",
+          "name": "Выбери тренировку",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 5,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible39",
+            "role": "heading",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible40",
+            "role": "label",
+            "name": "Поиск тренировок Поиск",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible41",
+            "role": "form",
+            "name": "Фильтры",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible42",
+            "role": "article",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 6,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible43",
+            "role": "region",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 3,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible23",
+          "role": "main",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible38",
+            "role": "region",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 5,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible20",
+          "role": "document",
+          "name": "Тренировки · Пульс",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible21",
+            "role": "link",
+            "name": "К содержанию",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible22",
+            "role": "banner",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible23",
+            "role": "main",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible24",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible43",
+          "role": "region",
+          "name": "Все тренировки",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 3,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible82",
+            "role": "heading",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible83",
+            "role": "status",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible84",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 10,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": {
+                "score": "FAIL",
+                "issue": "MOUSE_INTERACTIVE_ONLY"
+              },
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible38",
+          "role": "region",
+          "name": "Выбери тренировку",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 5,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible39",
+            "role": "heading",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible40",
+            "role": "label",
+            "name": "Поиск тренировок Поиск",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 2,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible41",
+            "role": "form",
+            "name": "Фильтры",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible42",
+            "role": "article",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 6,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible43",
+            "role": "region",
+            "name": "Все тренировки",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 3,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible23",
+          "role": "main",
+          "name": null,
+          "useChildTargetToFetchChildren": false,
+          "childCount": 1,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible38",
+            "role": "region",
+            "name": "Выбери тренировку",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 5,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      },
+      {
+        "accessible": {
+          "actor": "server1.conn0.child9/accessible20",
+          "role": "document",
+          "name": "Тренировки · Пульс",
+          "useChildTargetToFetchChildren": false,
+          "childCount": 4,
+          "checks": {
+            "CONTRAST": null,
+            "KEYBOARD": null,
+            "TEXT_LABEL": null
+          }
+        },
+        "children": [
+          {
+            "actor": "server1.conn0.child9/accessible21",
+            "role": "link",
+            "name": "К содержанию",
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible22",
+            "role": "banner",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 4,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible23",
+            "role": "main",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 1,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          },
+          {
+            "actor": "server1.conn0.child9/accessible24",
+            "role": "generic",
+            "name": null,
+            "useChildTargetToFetchChildren": false,
+            "childCount": 0,
+            "checks": {
+              "CONTRAST": null,
+              "KEYBOARD": null,
+              "TEXT_LABEL": null
+            }
+          }
+        ]
+      }
+    ]
+  ]
+}
