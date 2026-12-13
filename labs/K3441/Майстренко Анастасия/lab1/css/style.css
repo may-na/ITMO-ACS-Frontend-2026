@@ -209,3 +209,45 @@ main { margin: calc(1.55 * var(--unit)) 2% 2.4rem; }
   nav { font-size: .9rem; }
   .filters select { font-size: .8rem; padding-left: .45rem; }
 }
+
+#page { padding: .8rem .5%; }
+#page h1 { font-size: clamp(2rem, 3.6vw, 3.8rem); margin: 0 0 1.4rem; overflow-wrap: anywhere; }
+#page h2 { margin: .55rem 0; }
+#page p, figcaption, .history small { color: #c8c8c8; line-height: 1.6; overflow-wrap: anywhere; }
+.narrow, .reading { max-width: 860px; margin: 1.4rem auto; }
+.narrow .thumb { width: min(32%, 180px); }
+.back { color: var(--muted); text-decoration: underline; display: inline-block; margin-bottom: 1.6rem; }
+video, .article-photo, .reading img { background: #111; width: 100%; aspect-ratio: 16/9; border-radius: .7rem; }
+.article-photo, .reading img { object-fit: cover; }
+.reading { max-width: 740px; font-size: 1.16rem; }
+.reading img { margin-bottom: 1.65rem; }
+.steps li, .history li { border-top: 1px solid var(--line); padding: .85rem 0; }
+.steps span { color: var(--acid); float: right; }
+.steps strong { font-size: 1.12rem; }
+.steps p { margin: .3rem 0 0; }
+.actions, .history li, .person, .stats { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.actions .btn { padding: .75rem 1rem; }
+.history li { justify-content: space-between; }
+.person { gap: 1.5rem; margin-bottom: 2rem; flex-wrap: nowrap; }
+.person img { width: clamp(68px, 11vw, 130px); border-radius: 50%; }
+.person i { font-size: 4rem; }
+.person div { min-width: 0; }
+#page .person h1, .person p { margin-bottom: .35rem; }
+.stats { gap: 6%; margin: 1.5rem 0 2.2rem; padding: 1.5rem 0; border-block: 1px solid var(--line); }
+.stats strong { display: block; font-size: 2.1rem; color: var(--acid); }
+.auth { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 5%; max-width: 1200px; margin: auto; }
+.auth-photo { width: 100%; height: 100%; min-height: 65vh; object-fit: cover; object-position: 70%; border-radius: .75rem; }
+.auth form { padding: 1rem 0; width: min(100%, 430px); margin: auto; }
+.auth label { display: block; margin-top: 1rem; }
+.auth input { margin-top: .35rem; }
+.auth .actions { justify-content: space-between; }
+#page .auth [role=alert] { color: #ffa695; margin-top: 1rem; }
+.modal-content { background-color: #161616; }
+.modal-content p { margin: 1rem 0 1.5rem; }
+@media (max-width: 767px) {
+  .auth { display: block; }
+  .auth-photo { display: none; }
+  .stats { font-size: .85rem; }
+  .person { gap: .85rem; }
+  .history li { gap: .25rem; }
+}
