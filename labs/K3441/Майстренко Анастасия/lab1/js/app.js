@@ -124,9 +124,9 @@ document.addEventListener('click', event => {
   const id = button.dataset.save;
   toggle(user.saved, id);
   notify(user.saved.includes(id) ? 'Добавлено в избранное' : 'Удалено из избранного');
-  button.outerHTML = bookmark(workout(id));
+  button.setAttribute('aria-pressed', user.saved.includes(id));
+  button.innerHTML = icon(user.saved.includes(id) ? 'bookmark-fill' : 'bookmark');
   if (location.hash === '#saved') renderSaved();
-  else document.querySelector(`[data-save="${id}"]`)?.focus({ preventScroll: true });
 });
 
 function updateHeader() {
@@ -328,7 +328,7 @@ function renderJournal(article) {
 
 function navigate() {
   const [route, id] = location.hash.slice(1).split('/');
-  if (route === 'content') return;
+  if (route === 'content' && page.childElementCount) return;
   if (!user && ['profile', 'plan', 'saved'].includes(route)) return goToLogin();
   updateHeader();
   page.replaceChildren();
@@ -352,5 +352,9 @@ function navigate() {
   window.scrollTo(0, 0);
 }
 
+$('.visually-hidden-focusable').onclick = event => {
+  event.preventDefault();
+  $('#content').focus();
+};
 window.addEventListener('hashchange', navigate);
 navigate();
