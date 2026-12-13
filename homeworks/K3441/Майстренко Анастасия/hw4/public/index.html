@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <script src="js/theme.js"></script>
+  <title>Тренировки · Пульс</title>
+  <link rel="icon" href="images/mark.png">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/weather.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#content">К содержанию</a>
+  <header class="topbar">
+    <a class="brand" href="#workouts"><img src="images/logo.webp" alt="Пульс — тренировки"></a>
+    <nav aria-label="Основное меню">
+      <a href="#workouts">Тренировки</a>
+      <a href="#plan">Мой план</a>
+      <a href="#journal">Журнал</a>
+    </nav>
+    <div class="account">
+      <a href="#saved" aria-label="Избранное" title="Избранное"><i class="bi bi-bookmark" aria-hidden="true"></i></a>
+      <button id="theme" type="button" aria-label="Тёмная тема"></button>
+      <a id="profile" href="#login">Войти</a>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <p id="loading" role="status">Загружаем тренировки…</p>
+    <section id="catalog" aria-labelledby="catalog-title" hidden>
+      <div class="heading">
+        <h1 id="catalog-title">Выбери тренировку</h1>
+        <label class="search">
+          <span class="visually-hidden">Поиск тренировок</span>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" class="form-control" placeholder="Поиск" aria-controls="results">
+        </label>
+      </div>
+      <form class="filters" aria-controls="results" aria-label="Фильтры">
+        <div class="filter"><label for="type">Тип тренировки</label>
+        <select class="form-select" name="type" id="type">
+          <option value="">Все типы</option>
+          <option>Силовая</option><option>Общая подготовка</option>
+          <option>Кардио</option><option>Мобильность</option>
+        </select></div>
+        <div class="filter"><label for="level">Уровень</label>
+        <select class="form-select" name="level" id="level">
+          <option value="">Все уровни</option>
+          <option>Начальный</option><option>Средний</option><option>Продвинутый</option>
+        </select></div>
+        <div class="filter"><label for="duration">Длительность</label>
+        <select class="form-select" name="duration" id="duration">
+          <option value="">Любая</option>
+          <option value="short">До 20 мин</option>
+          <option value="medium">21–30 мин</option>
+          <option value="long">Больше 30 мин</option>
+        </select></div>
+        <button type="reset" class="reset">Сбросить</button>
+      </form>
+      <div class="library">
+        <article class="feature" id="feature" aria-live="polite" aria-atomic="true"></article>
+        <section class="queue" aria-labelledby="queue-title">
+          <h2 id="queue-title">Все тренировки <span id="count" aria-hidden="true"></span></h2>
+          <p id="matches" role="status" class="visually-hidden"></p>
+          <div id="results"></div>
+        </section>
+      </div>
+    </section>
+    <section id="page" hidden></section>
+  </main>
+
+  <div class="modal fade" id="finish" tabindex="-1" aria-labelledby="finish-title" aria-describedby="finish-text" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-4">
+        <h2 id="finish-title">Завершить тренировку?</h2>
+        <p id="finish-text"></p>
+        <div class="d-flex flex-wrap gap-3">
+          <button type="button" class="btn primary" id="confirm">Завершить</button>
+          <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Вернуться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" aria-live="polite">
+    <div class="toast" role="status"><div class="toast-body"></div></div>
+  </div>
+</body>
+</html>
