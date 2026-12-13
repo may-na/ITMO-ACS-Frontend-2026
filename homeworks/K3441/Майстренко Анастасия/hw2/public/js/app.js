@@ -59,14 +59,14 @@ function info(item) {
 
 function thumb(item) {
   return `<span class="thumb"><img src="images/${item.id}.webp" alt="">
-    <span>${item.minutes}:00</span></span>`;
+    <span aria-hidden="true">${item.minutes}:00</span><span class="visually-hidden">${item.minutes} мин</span></span>`;
 }
 
 function row(item, catalog = false) {
   const content = `${thumb(item)}<span class="caption"><strong>${item.title}</strong>
     <span class="details">${info(item)}</span></span>`;
   const link = catalog
-    ? `<button class="pick" data-pick="${item.id}" aria-pressed="${item === selected}">${content}</button>`
+    ? `<button class="pick" aria-controls="feature" data-pick="${item.id}" aria-pressed="${item === selected}">${content}</button>`
     : `<a class="pick" href="#workout/${item.id}">${content}</a>`;
   return `<div class="workout-row">${link}${bookmark(item)}</div>`;
 }
@@ -78,7 +78,7 @@ function showFeature(item) {
       <div class="kicker">${item.type}</div>
       <h2>${item.title}</h2>
       <div class="details"><span>${item.minutes} мин</span><span>${item.level} уровень</span><span>${item.gear}</span></div>
-      <a class="btn primary start" href="#workout/${item.id}">${icon('play-fill')}Начать тренировку</a>
+      <a class="btn primary start" aria-label="Начать тренировку «${item.title}»" href="#workout/${item.id}">${icon('play-fill')}Начать тренировку</a>
     </div>`;
 }
 
@@ -92,6 +92,7 @@ function filterCatalog() {
       && (!level.value || item.level === level.value) && (!duration.value || length === duration.value);
   });
   $('#count').textContent = items.length;
+  $('#matches').textContent = items.length ? `Найдено тренировок — ${items.length}` : 'Тренировок нет. Измени фильтры.';
   $('.library').classList.toggle('empty', !items.length);
   if (!items.length) {
     $('#results').innerHTML = '<p>По этим условиям тренировок нет. Попробуй изменить фильтры.</p><button class="btn primary" data-reset>Сбросить фильтры</button>';
@@ -125,7 +126,7 @@ $('#results').addEventListener('click', event => {
 
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-save]');
-  if (event.target.closest('[data-reset]')) filters.reset();
+  if (event.target.closest('[data-reset]')) { filters.reset(); search.focus(); }
   if (!button) return;
   if (!user) return goToLogin();
   const id = button.dataset.save;
@@ -133,7 +134,12 @@ document.addEventListener('click', async event => {
   notify(user.saved.includes(id) ? 'Добавлено в избранное' : 'Удалено из избранного');
   button.setAttribute('aria-pressed', user.saved.includes(id));
   button.innerHTML = icon(user.saved.includes(id) ? 'bookmark-fill' : 'bookmark');
-  if (location.hash === '#saved') renderSaved();
+  if (location.hash === '#saved') {
+    const index = [...page.querySelectorAll('.save')].indexOf(button);
+    renderSaved();
+    const remaining = page.querySelectorAll('.save');
+    (remaining[index] || remaining[remaining.length - 1] || page.querySelector('a')).focus();
+  }
   else if (!button.isConnected) navigate();
 });
 
@@ -146,13 +152,13 @@ function updateHeader() {
     name.textContent = user.name;
     link.append(name);
     link.insertAdjacentHTML('beforeend', '<img src="images/avatar.webp" alt="">');
-    link.setAttribute('aria-label', 'Личный кабинет');
+    link.setAttribute('aria-label', user.name + ' — личный кабинет');
   } else {
     link.removeAttribute('aria-label');
     link.textContent = 'Войти';
   }
   $('.account a').innerHTML = icon(location.hash === '#saved' ? 'bookmark-fill' : 'bookmark');
-  for (const link of document.querySelectorAll('nav a')) {
+  for (const link of document.querySelectorAll('nav a, .account a')) {
     if (link.hash === (location.hash || '#workouts').split('/')[0]) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
@@ -169,10 +175,10 @@ function renderWorkout(item) {
         <h1>${item.title}</h1>
         <div class="details mb-3">${info(item)}</div>
         <figure>
-          <video controls playsinline loop muted preload="metadata" poster="images/${item.id}.webp" aria-label="${item.video}">
+          <video controls playsinline muted aria-describedby="demo-description" preload="metadata" poster="images/${item.id}.webp" aria-label="${item.video}">
             <source src="video/${item.id}.mp4" type="video/mp4">
           </video>
-          <figcaption>Демонстрация упражнения · ${item.video}</figcaption>
+          <figcaption id="demo-description">Видео без звука · ${item.demo || item.video}</figcaption>
         </figure>
       </div>
       <div class="col-lg-5">
@@ -211,6 +217,7 @@ function renderWorkout(item) {
       }, { once: true });
       modal.hide();
     };
+    $('#finish').addEventListener('hidden.bs.modal', () => $('#done')?.focus(), { once: true });
     modal.show();
   };
 }
@@ -234,7 +241,7 @@ function renderPlan() {
   const history = user.history.map(entry => {
     const item = workout(entry.id);
     const date = new Date(entry.date).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
-    return `<li><a href="#workout/${item.id}">${item.title} · ${item.minutes} мин</a><small>${date}</small></li>`;
+    return `<li><a href="#workout/${item.id}">${item.title} · ${item.minutes} мин</a><small><time datetime="${new Date(entry.date).toISOString()}">${date}</time></small></li>`;
   });
   page.innerHTML = `<div class="narrow"><h1>Мой план</h1>${progress()}
     <h2>Предстоящие</h2>
@@ -243,7 +250,7 @@ function renderPlan() {
     <div class="my-4">${browse}</div>
     <h2>История занятий</h2>
     ${history.length ? `<ul class="list-unstyled history">${history.join('')}</ul>` : '<p>Пока нет завершённых тренировок.</p>'}
-    <section class="forecast"></section>
+    <section class="forecast" aria-labelledby="weather-title"></section>
     </div>`;
   renderForecast($('.forecast'));
 }
@@ -277,15 +284,15 @@ function goToLogin() {
 function renderAuth(register) {
   page.innerHTML = `<div class="auth">
     <img class="auth-photo" src="images/cardio.webp" alt="">
-    <form>
-      <h1>${register ? 'Регистрация' : 'Вход'}</h1>
+    <form aria-labelledby="auth-title" aria-describedby="auth-error">
+      <h1 id="auth-title">${register ? 'Регистрация' : 'Вход'}</h1>
       <p>Сохраняй тренировки и следи за прогрессом. Для учебного сервера используй тестовые данные.</p>
       ${register ? '<label>Имя<input class="form-control" name="firstName" required maxlength="30" autocomplete="given-name"></label>' : ''}
       <label>Электронная почта<input type="email" name="email" class="form-control" required autocomplete="email"></label>
       <label>Пароль<input class="form-control" name="password" type="password" required minlength="6"
         placeholder="От 6 символов" autocomplete="${register ? 'new-password' : 'current-password'}"></label>
       ${register ? '<label>Повтори пароль<input class="form-control" name="repeat" type="password" required autocomplete="new-password"></label>' : ''}
-      <p role="alert"></p>
+      <p id="auth-error" role="alert"></p>
       <button class="btn primary w-100 mb-3">${register ? 'Зарегистрироваться' : 'Войти'}</button>
       <div class="actions">
         <a href="${register ? '#login' : '#register'}">${register ? 'Уже есть аккаунт? Войти' : 'Регистрация'}</a>
@@ -300,11 +307,23 @@ function renderAuth(register) {
     const email = fields.get('email').trim().toLowerCase();
     const password = fields.get('password');
     const error = form.querySelector('[role="alert"]');
+    function invalid(name, message) {
+      const field = form.elements[name];
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', 'auth-error');
+      error.textContent = message;
+      field.focus();
+      field.oninput = () => {
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+        error.textContent = '';
+      };
+    }
     const body = { email, password };
     if (register) {
       body.name = fields.get('firstName').trim();
-      if (!body.name) return error.textContent = 'Укажи имя';
-      if (password !== fields.get('repeat')) return error.textContent = 'Пароли не совпадают';
+      if (!body.name) return invalid('firstName', 'Укажи имя');
+      if (password !== fields.get('repeat')) return invalid('repeat', 'Пароли не совпадают');
     }
     const submit = form.querySelector('button');
     if (submit.disabled) return;
@@ -317,7 +336,8 @@ function renderAuth(register) {
       if (form.isConnected) location.hash = target;
       else navigate();
     } catch (reason) {
-      error.textContent = reason.message;
+      if (reason.status === 400) invalid(register ? 'email' : 'password', reason.message);
+      else error.textContent = reason.message;
     } finally {
       submit.disabled = false;
     }

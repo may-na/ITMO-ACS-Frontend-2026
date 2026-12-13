@@ -7,7 +7,7 @@ const cities = {
 function renderForecast(container) {
   container.innerHTML = `
     <div class="forecast-title">
-      <h2>Погода для прогулки</h2>
+      <h2 id="weather-title">Погода для прогулки</h2>
       <select class="form-select" aria-label="Город для прогноза"></select>
     </div>
     <div class="days" aria-live="polite"></div>
