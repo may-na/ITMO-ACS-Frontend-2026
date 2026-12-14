@@ -34,7 +34,7 @@ async function submit() {
     const body = { email: data.email.trim(), password: data.password }
     if (register) body.name = data.name.trim()
     user.value = await session.login(register, body)
-    const valid = typeof destination === 'string' && /^\/(workout\/[a-z-]+|plan|saved|profile|workouts)$/.test(destination)
+    const valid = typeof destination === 'string' && /^\/(workout\/[a-z0-9-]+|plan|saved|profile|workouts)(\?.*)?$/.test(destination)
     await router.replace(valid ? destination : '/workouts')
   } catch (reason) {
     if (reason.response?.status !== 400) showError('Сервер недоступен. Повтори попытку.')

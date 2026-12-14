@@ -10,7 +10,7 @@ function focusMain() {
   content.value.focus({ preventScroll: true })
 }
 onMounted(focusMain)
-watch(() => route.fullPath, focusMain, { flush: 'post' })
+watch(() => route.path, focusMain, { flush: 'post' })
 </script>
 
 <template>

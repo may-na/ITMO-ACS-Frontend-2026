@@ -1,17 +1,10 @@
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { session, catalog, personal } from '../api'
+import { session, personal } from '../api'
 
-export const workouts = ref([])
-export const articles = ref([])
 export const user = ref(null)
 export const message = ref('')
 export const saving = ref(false)
-export const findWorkout = id => workouts.value.find(item => item.id === id)
-const minutes = computed(() => user.value?.history.reduce(
-  (sum, entry) => sum + (findWorkout(entry.id)?.minutes || 0), 0
-) || 0)
-
 let timer
 export function notify(text) {
   clearTimeout(timer)
@@ -20,11 +13,7 @@ export function notify(text) {
 }
 
 export async function initialize() {
-  const [library, profile] = await Promise.all([catalog(), session.restore()])
-  if (!library.workouts.length) throw new Error('Пустой каталог')
-  workouts.value = library.workouts
-  articles.value = library.articles
-  user.value = profile
+  user.value = await session.restore()
 }
 
 export function usePulse() {
@@ -42,17 +31,19 @@ export function usePulse() {
     return router.replace({ name: 'login' })
   }
 
-  async function change(list, id) {
+  async function change(list, id, body) {
     if (!user.value) {
       await login()
       return false
     }
     if (saving.value) return false
     const owner = user.value
-    const method = list === 'history' ? 'post' : owner[list].includes(id) ? 'delete' : 'put'
+    const exists = list !== 'history' && owner[list].some(item =>
+      item.id === id && (list === 'saved' || item.date === body.date))
+    const method = list === 'history' ? 'post' : exists ? 'delete' : 'put'
     saving.value = true
     try {
-      const updated = await personal(method, '/' + list + '/' + id)
+      const updated = await personal(method, '/' + list + '/' + id, body)
       if (user.value !== owner) return false
       user.value = updated
       const labels = {
@@ -77,5 +68,5 @@ export function usePulse() {
     }
   }
 
-  return { user, saving, minutes, login, logout, change }
+  return { user, saving, login, logout, change }
 }

@@ -342,3 +342,11 @@ button:disabled { opacity: .65; cursor: progress; }
   z-index: -1;
 }
 .cover { z-index: -2; }
+
+.pager, .date-field { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+.pager { justify-content: space-between; color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+.pager button { padding: .6rem .25rem; color: var(--accent, var(--acid)); font-weight: 700; }
+.pager button:disabled { color: var(--muted); opacity: .6; }
+.date-field { margin: 1.2rem 0; color: var(--muted); font-size: .95rem; }
+.date-field input { width: auto; max-width: 100%; color: var(--text, #fff); background: var(--field, #121212); border-color: var(--line); }
+.slot { display: block; color: var(--accent, var(--acid)); margin-bottom: .35rem; font-size: .85rem; font-weight: 700; }

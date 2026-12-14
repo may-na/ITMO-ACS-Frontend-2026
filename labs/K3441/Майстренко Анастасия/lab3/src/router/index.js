@@ -1,5 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { user, articles, findWorkout } from '../composables/usePulse'
+import { user } from '../composables/usePulse'
 
 const authView = () => import('../views/AuthView.vue')
 const journalView = () => import('../views/JournalView.vue')
@@ -18,14 +18,12 @@ const router = createRouter({
     { path: '/register', name: 'register', component: authView },
     { path: '/:other(.*)*', redirect: '/workouts' }
   ],
-  scrollBehavior: () => ({ top: 0 })
+  scrollBehavior: (to, from) => to.path === from.path ? false : { top: 0 }
 })
 
 router.beforeEach(to => {
   if (to.meta.private && !user.value) return { name: 'login', query: { next: to.fullPath } }
   if (user.value && ['login', 'register'].includes(to.name)) return '/profile'
-  if (to.name === 'workout' && !findWorkout(to.params.id)) return '/workouts'
-  if (to.name === 'article' && !articles.value.some(a => String(a.id) === to.params.id)) return '/journal'
 })
 
 export default router

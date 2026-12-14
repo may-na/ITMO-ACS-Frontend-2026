@@ -1,9 +1,9 @@
 <script setup>
 import { ref, computed, nextTick } from 'vue'
-import { user, findWorkout } from '../composables/usePulse'
+import { user } from '../composables/usePulse'
 import WorkoutRow from '../components/WorkoutRow.vue'
 const list = ref(null)
-const items = computed(() => user.value?.saved.map(findWorkout).filter(Boolean) || [])
+const items = computed(() => user.value?.saved || [])
 async function restoreFocus(index) {
   await nextTick()
   if (!list.value) return

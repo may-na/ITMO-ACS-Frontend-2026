@@ -1,21 +1,18 @@
 <script setup>
 import { ref, nextTick } from 'vue'
 import { useCatalog } from '../composables/useCatalog'
-import { workouts } from '../composables/usePulse'
 import Icon from '../components/Icon.vue'
 import WorkoutInfo from '../components/WorkoutInfo.vue'
 import WorkoutRow from '../components/WorkoutRow.vue'
 
-const { results, selected, filters, picked, reset, pending, failed, retry } = useCatalog()
+const { results, selected, filters, picked, reset, pending, failed, retry, options, meta, go } = useCatalog()
 const search = ref(null)
 const feature = ref(null)
-const options = key => [...new Set(workouts.value.map(item => item[key]))]
 const controls = [
-  { key: 'type', title: 'Тип тренировки', all: 'Все типы', values: options('type') },
-  { key: 'level', title: 'Уровень', all: 'Все уровни', values: options('level') },
-  { key: 'duration', title: 'Длительность', all: 'Любая', values: ['short', 'medium', 'long'] }
+  { key: 'type', title: 'Тип тренировки', all: 'Все типы' },
+  { key: 'level', title: 'Уровень', all: 'Все уровни' },
+  { key: 'duration', title: 'Длительность', all: 'Любая' }
 ]
-const durations = { short: 'До 20 мин', medium: '21–30 мин', long: 'Больше 30 мин' }
 async function select(item) {
   picked.value = item.id
   await nextTick()
@@ -35,12 +32,12 @@ async function select(item) {
       <label :for="field.key">{{ field.title }}</label>
       <select :id="field.key" v-model="filters[field.key]" class="form-select">
         <option value="">{{ field.all }}</option>
-        <option v-for="value in field.values" :key="value" :value="value">{{ durations[value] || value }}</option>
+        <option v-for="{ value, label } in options?.[field.key]" :key="value" :value="value">{{ label }}</option>
       </select>
     </div>
     <button class="reset" type="reset">Сбросить</button>
   </form>
-  <p class="visually-hidden" role="status">{{ pending ? 'Ищу тренировки…' : failed ? '' : `Найдено тренировок — ${results.length}` }}</p>
+  <p class="visually-hidden" role="status">{{ pending ? 'Ищу тренировки…' : failed ? '' : `Найдено тренировок — ${meta.total}` }}</p>
   <div class="library" :aria-busy="pending" :inert="pending" :class="{ empty: !results.length }">
     <article v-if="selected" id="feature" ref="feature" class="feature" aria-live="polite" aria-atomic="true">
       <img class="cover" :src="'/images/' + selected.id + '.webp'" alt="">
@@ -53,7 +50,7 @@ async function select(item) {
       </div>
     </article>
     <section class="queue" aria-labelledby="queue-title">
-      <h2 id="queue-title">Все тренировки <span id="count" aria-hidden="true">{{ failed ? '' : results.length }}</span></h2>
+      <h2 id="queue-title">Все тренировки <span id="count" aria-hidden="true">{{ failed ? '' : meta.total }}</span></h2>
       <div id="results">
         <WorkoutRow v-for="item in results" :key="item.id" :item="item" selectable
           :selected="selected === item" @select="select" />
@@ -62,9 +59,14 @@ async function select(item) {
           <button class="btn primary" @click="retry">Повторить</button>
         </template>
         <template v-else-if="!pending && !results.length">
-          <p>По этим условиям тренировок нет. Попробуй изменить фильтры.</p>
+          <p>{{ Object.values(filters).some(Boolean) ? 'По этим условиям тренировок нет. Попробуй изменить фильтры.' : 'В каталоге пока нет тренировок.' }}</p>
           <button class="btn primary" @click="reset(); search.focus()">Сбросить фильтры</button>
         </template>
+      </div>
+      <div v-if="!failed && meta.pages > 1" class="pager">
+        <button :disabled="meta.page === 1" @click="go(meta.page - 1)">← Назад</button>
+        <span>{{ meta.page }} из {{ meta.pages }}</span>
+        <button :disabled="meta.page === meta.pages" @click="go(meta.page + 1)">Далее →</button>
       </div>
     </section>
   </div>

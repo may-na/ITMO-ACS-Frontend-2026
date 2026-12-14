@@ -8,7 +8,7 @@ export const session = {
   async login(register, form) {
     const { data } = await server.post(register ? '/register' : '/login', form)
     sessionStorage.setItem(tokenKey, data.accessToken)
-    return data.user
+    return personal('get', '')
   },
   async restore() {
     if (!sessionStorage.getItem(tokenKey)) return null
@@ -22,23 +22,23 @@ export const session = {
   }
 }
 
-export async function personal(method, path) {
+export async function personal(method, path, body) {
   const token = sessionStorage.getItem(tokenKey)
   const { data } = await server.request({
-    method, url: '/me' + path, headers: { Authorization: 'Bearer ' + token }
+    method, data: body, url: '/me' + path, headers: { Authorization: 'Bearer ' + token }
   })
   return data
 }
 
 export async function searchWorkouts(params, signal) {
   const { data } = await server.get('/workouts', { params, signal })
-  if (!Array.isArray(data)) throw new Error('Нет данных каталога')
+  if (!Array.isArray(data?.items)) throw new Error('Нет данных каталога')
   return data
 }
 
-export async function catalog() {
-  const [workouts, articles] = await Promise.all([searchWorkouts(), server.get('/articles')])
-  return { workouts, articles: articles.data }
+export async function resource(path, signal) {
+  const { data } = await server.get(path, { signal })
+  return data
 }
 
 export async function forecast([latitude, longitude], signal) {

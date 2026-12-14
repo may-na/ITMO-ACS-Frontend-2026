@@ -5,7 +5,7 @@ import { computed } from 'vue'
 const props = defineProps({ item: { type: Object, required: true } })
 const emit = defineEmits(['changed'])
 const { user, change, saving } = usePulse()
-const saved = computed(() => user.value?.saved.includes(props.item.id) ?? false)
+const saved = computed(() => user.value?.saved.some(item => item.id === props.item.id) ?? false)
 async function toggle() {
   if (await change('saved', props.item.id)) emit('changed')
 }

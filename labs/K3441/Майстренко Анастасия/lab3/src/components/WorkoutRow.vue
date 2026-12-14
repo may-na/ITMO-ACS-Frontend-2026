@@ -8,14 +8,21 @@ defineEmits(['select', 'changed'])
 <template>
   <div class="workout-row">
     <component :is="selectable ? 'button' : RouterLink" class="pick"
-      v-bind="selectable ? { 'aria-pressed': selected, 'aria-controls': 'feature' } : { to: '/workout/' + item.id }"
+      v-bind="selectable ? { 'aria-pressed': selected, 'aria-controls': 'feature' } : { to: { path: '/workout/' + item.id, query: { date: item.date } } }"
       @click="selectable && $emit('select', item)">
       <span class="thumb">
         <img :src="'/images/' + item.id + '.webp'" alt="">
         <span aria-hidden="true">{{ item.minutes }}:00</span>
         <span class="visually-hidden">{{ item.minutes }} мин</span>
       </span>
-      <span class="caption"><strong>{{ item.title }}</strong><WorkoutInfo :item="item" /></span>
+      <span class="caption">
+        <time v-if="item.date" class="slot" :datetime="item.date">
+          {{ new Date(item.date + 'T12:00:00').toLocaleDateString('ru-RU', {
+            weekday: 'short', day: 'numeric', month: 'long', year: 'numeric'
+          }) }}
+        </time>
+        <strong>{{ item.title }}</strong><WorkoutInfo :item="item" />
+      </span>
     </component>
     <Bookmark :item="item" @changed="$emit('changed')" />
   </div>
