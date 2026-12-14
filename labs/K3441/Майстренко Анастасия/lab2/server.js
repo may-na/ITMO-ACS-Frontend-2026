@@ -16,10 +16,37 @@ function createApp(file = path.join(__dirname, 'db.json')) {
   app.use(jsonServer.defaults({ static: path.join(__dirname, 'public'), noCors: true, logger: false }));
   app.use(jsonServer.bodyParser);
 
+  // Фильтры каталога применяются до отправки ответа браузеру.
+  app.get('/api/workouts', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    const allowed = ['q', 'type', 'level', 'duration'];
+    for (const [key, value] of Object.entries(req.query)) {
+      if (!allowed.includes(key) || typeof value !== 'string' || value.length > 120) {
+        return res.status(400).json('Проверь параметры поиска');
+      }
+    }
+
+    const { q = '', type = '', level = '', duration = '' } = req.query;
+    if (duration && !['short', 'medium', 'long'].includes(duration)) {
+      return res.status(400).json('Неизвестный диапазон длительности');
+    }
+    const normalize = text => text.trim().toLowerCase().replaceAll('ё', 'е');
+    const query = normalize(q);
+    const matches = app.db.get('workouts').value().filter(item => {
+      if (type && item.type !== type) return false;
+      if (level && item.level !== level) return false;
+      if (duration === 'short' && item.minutes > 20) return false;
+      if (duration === 'medium' && (item.minutes <= 20 || item.minutes > 30)) return false;
+      if (duration === 'long' && item.minutes <= 30) return false;
+      return !query || normalize([item.title, item.type, item.gear].join(' ')).includes(query);
+    });
+    res.json(matches);
+  });
+
   // Разрешаем только чтение каталога и журнала. База и список пользователей закрыты.
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
-    if (req.method === 'GET' && /^\/(workouts|articles)(\/[a-z0-9-]+)?$/.test(req.path)) {
+    if (req.method === 'GET' && /^\/(workouts\/[a-z0-9-]+|articles(\/[a-z0-9-]+)?)$/.test(req.path)) {
       req.url = req.path;
       req.query = {};
       return router(req, res, next);

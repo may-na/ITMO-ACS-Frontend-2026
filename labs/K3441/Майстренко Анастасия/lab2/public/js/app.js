@@ -82,39 +82,88 @@ function showFeature(item) {
     </div>`;
 }
 
-function filterCatalog() {
-  const query = search.value.trim().toLowerCase().replaceAll('ё', 'е');
-  const { type, level, duration } = filters.elements;
-  const items = workouts.filter(item => {
-    const length = item.minutes <= 20 ? 'short' : item.minutes <= 30 ? 'medium' : 'long';
-    const text = [item.title, item.type, item.gear].join(' ').toLowerCase().replaceAll('ё', 'е');
-    return text.includes(query) && (!type.value || item.type === type.value)
-      && (!level.value || item.level === level.value) && (!duration.value || length === duration.value);
-  });
+let searchTimer;
+let catalogRequest;
+let results = [];
+
+function renderResults(items) {
+  results = items;
+  selected = items.find(item => item.id === selected?.id) || items[0];
   $('#count').textContent = items.length;
   $('.library').classList.toggle('empty', !items.length);
   if (!items.length) {
+    $('#feature').replaceChildren();
     $('#results').innerHTML = '<p>По этим условиям тренировок нет. Попробуй изменить фильтры.</p><button class="btn primary" data-reset>Сбросить фильтры</button>';
     return;
   }
-  if (!items.includes(selected)) selected = items[0];
   showFeature(selected);
   $('#results').innerHTML = items.map(item => row(item, true)).join('');
 }
 
-filters.addEventListener('change', filterCatalog);
-search.addEventListener('input', filterCatalog);
+function cancelSearch() {
+  clearTimeout(searchTimer);
+  catalogRequest?.abort();
+  $('.library').inert = false;
+  $('.library').removeAttribute('aria-busy');
+  $('#search-status').textContent = '';
+}
+
+async function loadCatalog() {
+  const params = new URLSearchParams();
+  if (search.value.trim()) params.set('q', search.value.trim());
+  for (const [key, value] of new FormData(filters)) {
+    if (value) params.set(key, value);
+  }
+  const controller = new AbortController();
+  catalogRequest = controller;
+  try {
+    const url = '/workouts' + (params.size ? '?' + params : '');
+    const items = await api.request(url, 'GET', undefined, controller.signal);
+    if (controller.signal.aborted) return;
+    if (!Array.isArray(items)) throw new Error('Нет данных');
+    if (!params.size) workouts = items;
+    renderResults(items);
+  } catch {
+    if (controller.signal.aborted) return;
+    $('.library').classList.add('empty');
+    $('#feature').replaceChildren();
+    $('#count').textContent = '';
+    $('#results').innerHTML = '<p role="alert">Не удалось загрузить тренировки.</p><button class="btn primary" data-retry>Повторить</button>';
+  } finally {
+    if (!controller.signal.aborted) {
+      catalogRequest = null;
+      $('.library').inert = false;
+      $('.library').removeAttribute('aria-busy');
+      $('#search-status').textContent = '';
+    }
+  }
+}
+
+function scheduleSearch(delay = 0) {
+  cancelSearch();
+  $('.library').inert = true;
+  $('.library').setAttribute('aria-busy', 'true');
+  $('#search-status').textContent = 'Ищу тренировки…';
+  if (delay) searchTimer = setTimeout(loadCatalog, delay);
+  else loadCatalog();
+}
+
+filters.addEventListener('change', () => scheduleSearch());
+search.addEventListener('input', () => scheduleSearch(250));
 filters.addEventListener('submit', event => event.preventDefault());
-filters.addEventListener('reset', () => {
+filters.addEventListener('reset', event => {
+  event.preventDefault();
+  for (const select of filters.querySelectorAll('select')) select.value = '';
   search.value = '';
-  selected = workouts[0];
-  requestAnimationFrame(filterCatalog);
+  selected = null;
+  search.focus();
+  scheduleSearch();
 });
 
 $('#results').addEventListener('click', event => {
   const button = event.target.closest('[data-pick]');
   if (!button) return;
-  selected = workout(button.dataset.pick);
+  selected = results.find(item => item.id === button.dataset.pick);
   $('#results [aria-pressed="true"][data-pick]').setAttribute('aria-pressed', false);
   button.setAttribute('aria-pressed', true);
   showFeature(selected);
@@ -126,6 +175,7 @@ $('#results').addEventListener('click', event => {
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-save]');
   if (event.target.closest('[data-reset]')) filters.reset();
+  if (event.target.closest('[data-retry]')) scheduleSearch();
   if (!button) return;
   if (!user) return goToLogin();
   const id = button.dataset.save;
@@ -351,6 +401,7 @@ function navigate() {
     return;
   }
   if (!user && ['profile', 'plan', 'saved'].includes(route)) return goToLogin();
+  cancelSearch();
   updateHeader();
   page.replaceChildren();
   if (!user && !['login','register'].includes(route)) returnTo = 'workouts';
@@ -367,7 +418,8 @@ function navigate() {
     default:
       page.hidden = true;
       $('#catalog').hidden = false;
-      filterCatalog();
+      if (search.value || [...new FormData(filters).values()].some(Boolean)) scheduleSearch();
+      else renderResults(workouts);
   }
   document.title = (page.hidden ? 'Тренировки' : page.querySelector('h1').textContent) + ' · Пульс';
   $('#content').focus({ preventScroll: true });

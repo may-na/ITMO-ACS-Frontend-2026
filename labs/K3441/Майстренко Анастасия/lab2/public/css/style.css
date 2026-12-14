@@ -146,6 +146,7 @@ main { margin: calc(1.55 * var(--unit)) 2% 2.4rem; }
 .caption .details { font-size: max(13px, calc(.89 * var(--unit))); color: #eee; }
 .caption .details span:not(:last-child)::after { margin: 0 .72em; }
 .save { width: max(32px, 1.7em); height: 44px; text-align: center; font-size: calc(1.28 * var(--unit)); flex: none; }
+.library[aria-busy="true"] { opacity: .65; cursor: progress; transition: opacity .16s ease .18s; }
 .empty { display: block; padding: 4rem 0; text-align: center; }
 .empty .feature { display: none; }
 .empty .primary { margin: auto; }

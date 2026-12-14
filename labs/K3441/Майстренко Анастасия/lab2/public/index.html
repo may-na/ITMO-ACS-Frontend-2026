@@ -36,7 +36,7 @@
         <h1>Выбери тренировку</h1>
         <label class="search">
           <i class="bi bi-search" aria-hidden="true"></i>
-          <input type="search" class="form-control" placeholder="Поиск" aria-label="Поиск тренировок">
+          <input type="search" maxlength="120" aria-controls="results" class="form-control" placeholder="Поиск" aria-label="Поиск тренировок">
         </label>
       </div>
       <form class="filters" aria-label="Фильтры">
@@ -57,6 +57,7 @@
         </select>
         <button type="reset" class="reset">Сбросить</button>
       </form>
+      <span id="search-status" class="visually-hidden" role="status"></span>
       <div class="library">
         <article class="feature" id="feature"></article>
         <section class="queue" aria-labelledby="queue-title">

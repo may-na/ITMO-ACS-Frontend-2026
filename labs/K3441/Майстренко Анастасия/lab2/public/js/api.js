@@ -1,14 +1,16 @@
 const api = {
-  async request(path, method = 'GET', body) {
+  async request(path, method = 'GET', body, signal) {
     const headers = {};
     if (body) headers['Content-Type'] = 'application/json';
     const token = sessionStorage.getItem('pulse-token');
     if (token && path.startsWith('/me')) headers.Authorization = 'Bearer ' + token;
 
+    const timeout = AbortSignal.timeout(10000);
     let response;
     try {
       response = await fetch('/api' + path, {
-        method, headers, body: JSON.stringify(body), signal: AbortSignal.timeout(10000)
+        method, headers, body: JSON.stringify(body),
+        signal: signal ? AbortSignal.any([signal, timeout]) : timeout
       });
     } catch {
       throw new Error('Сервер недоступен. Проверь подключение и повтори попытку.');
