@@ -42,18 +42,12 @@
       <form class="filters" aria-label="Фильтры">
         <select class="form-select" name="type" aria-label="Тип тренировки">
           <option value="">Тип тренировки</option>
-          <option>Силовая</option><option>Общая подготовка</option>
-          <option>Кардио</option><option>Мобильность</option>
         </select>
         <select class="form-select" name="level" aria-label="Уровень">
           <option value="">Уровень</option>
-          <option>Начальный</option><option>Средний</option><option>Продвинутый</option>
         </select>
         <select class="form-select" name="duration" aria-label="Длительность">
           <option value="">Длительность</option>
-          <option value="short">До 20 мин</option>
-          <option value="medium">21–30 мин</option>
-          <option value="long">Больше 30 мин</option>
         </select>
         <button type="reset" class="reset">Сбросить</button>
       </form>
@@ -63,6 +57,7 @@
         <section class="queue" aria-labelledby="queue-title">
           <h2 id="queue-title">Все тренировки <span id="count" aria-live="polite"></span></h2>
           <div id="results"></div>
+          <div class="pager"></div>
         </section>
       </div>
     </section>
@@ -74,6 +69,7 @@
       <div class="modal-content p-4">
         <h2 id="finish-title">Завершить тренировку?</h2>
         <p id="finish-text"></p>
+        <p id="finish-error" role="alert" hidden></p>
         <div class="d-flex flex-wrap gap-3">
           <button type="button" class="btn primary" id="confirm">Завершить</button>
           <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Вернуться</button>

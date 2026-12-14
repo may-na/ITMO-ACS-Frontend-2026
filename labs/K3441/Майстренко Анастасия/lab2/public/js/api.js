@@ -24,7 +24,7 @@ const api = {
         'Cannot find user': 'Проверь почту и пароль',
         'Incorrect password': 'Проверь почту и пароль'
       };
-      const error = new Error(messages[data] || (response.status === 400 && typeof data === 'string'
+      const error = new Error(messages[data] || ([400, 409].includes(response.status) && typeof data === 'string'
         ? data : 'Не удалось выполнить запрос. Попробуй ещё раз.'));
       error.status = response.status;
       throw error;
@@ -35,7 +35,7 @@ const api = {
   async signIn(register, fields) {
     const result = await this.request(register ? '/register' : '/login', 'POST', fields);
     sessionStorage.setItem('pulse-token', result.accessToken);
-    return result.user;
+    return this.request('/me');
   },
 
   async restore() {

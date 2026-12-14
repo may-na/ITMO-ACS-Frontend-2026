@@ -1,11 +1,8 @@
 const $ = selector => document.querySelector(selector);
 const icon = name => `<i class="bi bi-${name}" aria-hidden="true"></i>`;
-const workout = id => workouts.find(item => item.id === id);
 const search = $('.search input');
 const filters = $('.filters');
 const page = $('#page');
-let workouts = [];
-let articles = [];
 let user = null;
 let selected;
 let saving = false;
@@ -15,13 +12,13 @@ function notify(text) {
   bootstrap.Toast.getOrCreateInstance($('.toast'), { delay: 1900 }).show();
 }
 
-async function saveChange(button, path, method) {
+async function saveChange(button, path, method, body) {
   if (saving) return false;
   const owner = user;
   saving = true;
   button.disabled = true;
   try {
-    const profile = await api.request('/me/' + path, method);
+    const profile = await api.request('/me/' + path, method, body);
     if (user !== owner) return false;
     user = profile;
     return true;
@@ -42,13 +39,12 @@ async function saveChange(button, path, method) {
   }
 }
 
-function toggle(button, list, id) {
-  const method = user[list].includes(id) ? 'DELETE' : 'PUT';
-  return saveChange(button, list + '/' + id, method);
-}
+const saved = id => user?.saved.some(item => item.id === id) ?? false;
+const planned = (id, date) => user?.plan.some(item => item.id === id && item.date === date);
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Moscow' });
 
 function bookmark(item) {
-  const active = user?.saved.includes(item.id) ?? false;
+  const active = saved(item.id);
   return `<button class="save" data-save="${item.id}" aria-pressed="${active}"
     aria-label="Избранное — ${item.title}">${icon(active ? 'bookmark-fill' : 'bookmark')}</button>`;
 }
@@ -63,11 +59,14 @@ function thumb(item) {
 }
 
 function row(item, catalog = false) {
-  const content = `${thumb(item)}<span class="caption"><strong>${item.title}</strong>
+  const day = item.date && new Date(item.date + 'T12:00:00').toLocaleDateString('ru-RU',
+    { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+  const stamp = day ? `<time class="slot" datetime="${item.date}">${day}</time>` : '';
+  const content = `${thumb(item)}<span class="caption">${stamp}<strong>${item.title}</strong>
     <span class="details">${info(item)}</span></span>`;
   const link = catalog
     ? `<button class="pick" data-pick="${item.id}" aria-pressed="${item === selected}">${content}</button>`
-    : `<a class="pick" href="#workout/${item.id}">${content}</a>`;
+    : `<a class="pick" href="#workout/${item.id}${item.date ? '?date=' + item.date : ''}">${content}</a>`;
   return `<div class="workout-row">${link}${bookmark(item)}</div>`;
 }
 
@@ -86,13 +85,25 @@ let searchTimer;
 let catalogRequest;
 let results = [];
 
-function renderResults(items) {
+let current = 1;
+let optionsReady = false;
+
+function renderResults({ items, page, pages, total }) {
+  current = page;
+  $('.pager').innerHTML = pages > 1 ? `
+    <button data-page="${page - 1}" ${page === 1 ? 'disabled' : ''}>← Назад</button>
+    <span>${page} из ${pages}</span>
+    <button data-page="${page + 1}" ${page === pages ? 'disabled' : ''}>Далее →</button>` : '';
   results = items;
   selected = items.find(item => item.id === selected?.id) || items[0];
-  $('#count').textContent = items.length;
+  $('#count').textContent = total;
   $('.library').classList.toggle('empty', !items.length);
   if (!items.length) {
     $('#feature').replaceChildren();
+    if (!search.value && ![...new FormData(filters).values()].some(Boolean)) {
+      $('#results').innerHTML = '<p>В каталоге пока нет тренировок.</p>';
+      return;
+    }
     $('#results').innerHTML = '<p>По этим условиям тренировок нет. Попробуй изменить фильтры.</p><button class="btn primary" data-reset>Сбросить фильтры</button>';
     return;
   }
@@ -108,23 +119,40 @@ function cancelSearch() {
   $('#search-status').textContent = '';
 }
 
+function writeAddress(params) {
+  params.set('page', current);
+  history.replaceState(null, '', '#workouts?' + params);
+}
+
 async function loadCatalog() {
-  const params = new URLSearchParams();
-  if (search.value.trim()) params.set('q', search.value.trim());
-  for (const [key, value] of new FormData(filters)) {
-    if (value) params.set(key, value);
-  }
   const controller = new AbortController();
   catalogRequest = controller;
   try {
-    const url = '/workouts' + (params.size ? '?' + params : '');
-    const items = await api.request(url, 'GET', undefined, controller.signal);
+    if (!optionsReady) {
+      const options = await api.request('/workouts/filters', 'GET', undefined, controller.signal);
+      if (controller.signal.aborted) return;
+      const initial = new URLSearchParams(location.hash.split('?')[1]);
+      for (const select of filters.querySelectorAll('select')) {
+        for (const { label, value } of options[select.name]) select.add(new Option(label, value));
+        select.value = initial.get(select.name) || '';
+        if (!select.value) select.selectedIndex = 0;
+      }
+      optionsReady = true;
+    }
+    const params = new URLSearchParams();
+    if (search.value.trim()) params.set('q', search.value.trim());
+    for (const [key, value] of new FormData(filters)) {
+      if (value) params.set(key, value);
+    }
+    writeAddress(params);
+    const data = await api.request('/workouts?' + params, 'GET', undefined, controller.signal);
     if (controller.signal.aborted) return;
-    if (!Array.isArray(items)) throw new Error('Нет данных');
-    if (!params.size) workouts = items;
-    renderResults(items);
+    if (!Array.isArray(data?.items)) throw new Error('Нет данных');
+    renderResults(data);
+    writeAddress(params);
   } catch {
     if (controller.signal.aborted) return;
+    $('.pager').replaceChildren();
     $('.library').classList.add('empty');
     $('#feature').replaceChildren();
     $('#count').textContent = '';
@@ -139,7 +167,13 @@ async function loadCatalog() {
   }
 }
 
-function scheduleSearch(delay = 0) {
+$('.pager').onclick = event => {
+  const button = event.target.closest('[data-page]');
+  if (button) scheduleSearch(0, Number(button.dataset.page));
+};
+
+function scheduleSearch(delay = 0, number = 1) {
+  current = number;
   cancelSearch();
   $('.library').inert = true;
   $('.library').setAttribute('aria-busy', 'true');
@@ -175,14 +209,14 @@ $('#results').addEventListener('click', event => {
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-save]');
   if (event.target.closest('[data-reset]')) filters.reset();
-  if (event.target.closest('[data-retry]')) scheduleSearch();
+  if (event.target.closest('[data-retry]')) scheduleSearch(0, current);
   if (!button) return;
   if (!user) return goToLogin();
   const id = button.dataset.save;
-  if (!await toggle(button, 'saved', id)) return;
-  notify(user.saved.includes(id) ? 'Добавлено в избранное' : 'Удалено из избранного');
-  button.setAttribute('aria-pressed', user.saved.includes(id));
-  button.innerHTML = icon(user.saved.includes(id) ? 'bookmark-fill' : 'bookmark');
+  if (!await saveChange(button, 'saved/' + id, saved(id) ? 'DELETE' : 'PUT')) return;
+  notify(saved(id) ? 'Добавлено в избранное' : 'Удалено из избранного');
+  button.setAttribute('aria-pressed', saved(id));
+  button.innerHTML = icon(saved(id) ? 'bookmark-fill' : 'bookmark');
   if (location.hash === '#saved') renderSaved();
   else if (!button.isConnected) navigate();
 });
@@ -203,7 +237,7 @@ function updateHeader() {
   }
   $('.account a').innerHTML = icon(location.hash === '#saved' ? 'bookmark-fill' : 'bookmark');
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.hash === (location.hash || '#workouts').split('/')[0]) link.setAttribute('aria-current', 'page');
+    if (link.hash === (location.hash || '#workouts').split(/[/?]/)[0]) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
 }
@@ -211,8 +245,7 @@ function updateHeader() {
 const backLink = '<a class="back" href="#workouts">Все тренировки</a>';
 const browse = '<a class="btn primary" href="#workouts">Выбрать тренировку</a>';
 
-function renderWorkout(item) {
-  const planned = user?.plan.includes(item.id);
+function renderWorkout(item, date) {
   page.innerHTML = `${backLink}
     <div class="row gy-4 gx-lg-5">
       <div class="col-lg-7">
@@ -232,28 +265,51 @@ function renderWorkout(item) {
         <p class="mt-2">${item.description}</p>
         <ol class="steps list-unstyled">${item.steps.map(([time, title, text]) =>
           `<li><strong>${title}</strong><span>${time} мин</span><p>${text}</p></li>`).join('')}</ol>
+        <label class="date-field">Дата в плане · МСК
+          <input class="form-control" type="date" id="day" required min="${today()}">
+        </label>
         <div class="actions">
           <button class="btn primary" id="done">Завершить тренировку</button>
-          <button class="btn btn-outline-light" id="schedule">${planned ? 'Убрать из плана' : 'Добавить в план'}</button>
+          <button class="btn btn-outline-light" id="schedule"></button>
         </div>
       </div>
     </div>`;
-  $('#schedule').onclick = async event => {
+  const day = $('#day');
+  const schedule = $('#schedule');
+  day.value = planned(item.id, date) ? date : today();
+  function updateAction() {
+    schedule.textContent = planned(item.id, day.value) ? 'Убрать из плана' : 'Добавить в план';
+  }
+  day.onchange = updateAction;
+  updateAction();
+  schedule.onclick = async () => {
     if (!user) return goToLogin();
-    const button = event.currentTarget;
-    if (!await toggle(button, 'plan', item.id)) return;
-    if (!button.isConnected) return navigate();
-    const added = user.plan.includes(item.id);
-    $('#schedule').textContent = added ? 'Убрать из плана' : 'Добавить в план';
-    notify(added ? 'Тренировка добавлена в план' : 'Тренировка убрана из плана');
+    const remove = planned(item.id, day.value);
+    if (!remove && !day.reportValidity()) return;
+    const method = remove ? 'DELETE' : 'PUT';
+    if (!await saveChange(schedule, 'plan/' + item.id, method, { date: day.value })) return;
+    if (!schedule.isConnected) return navigate();
+    updateAction();
+    notify(remove ? 'Тренировка убрана из плана' : 'Тренировка добавлена в план');
   };
   $('#done').onclick = () => {
     if (!user) return goToLogin();
     $('video').pause();
     const modal = bootstrap.Modal.getOrCreateInstance($('#finish'));
-    $('#finish-text').textContent = `В историю попадёт «${item.title}» — ${item.minutes} мин.`;
+    const date = planned(item.id, day.value) ? day.value : null;
+    const key = `finish:${user.id}:${item.id}:${date}`;
+    const operationId = sessionStorage.getItem(key) || crypto.randomUUID();
+    const note = date ? ' Из плана уйдёт занятие на ' + date.split('-').reverse().join('.') + '.' : '';
+    $('#finish-text').textContent = `В историю попадёт «${item.title}» — ${item.minutes} мин.` + note;
+    $('#finish-error').hidden = true;
     $('#confirm').onclick = async event => {
-      if (!await saveChange(event.currentTarget, 'history/' + item.id, 'POST')) return;
+      sessionStorage.setItem(key, operationId);
+      if (!await saveChange(event.currentTarget, 'history/' + item.id, 'POST', { operationId, date })) {
+        $('#finish-error').textContent = 'Не удалось подтвердить запись. Повтори попытку или обнови страницу.';
+        $('#finish-error').hidden = false;
+        return;
+      }
+      sessionStorage.removeItem(key);
       if (!$('#finish').classList.contains('show')) return navigate();
       $('#finish').addEventListener('hidden.bs.modal', () => {
         location.hash = 'plan';
@@ -267,28 +323,30 @@ function renderWorkout(item) {
 
 function renderSaved() {
   page.innerHTML = `<div class="narrow"><h1>Избранное</h1>
-    ${user.saved.length ? user.saved.map(id => row(workout(id))).join('')
+    ${user.saved.length ? user.saved.map(item => row(item)).join('')
       : '<p>Здесь появятся тренировки, которые ты отметишь закладкой.</p>' + browse}</div>`;
 }
 
 function progress() {
-  const minutes = user.history.reduce((total, entry) => total + workout(entry.id).minutes, 0);
+  const { completed, minutes, planned } = user.stats;
   return `<div class="stats">
-    <div><strong>${user.history.length}</strong>Завершено</div>
+    <div><strong>${completed}</strong>Завершено</div>
     <div><strong>${minutes}</strong>Минут</div>
-    <div><strong>${user.plan.length}</strong>В плане</div>
+    <div><strong>${planned}</strong>В плане</div>
   </div>`;
 }
 
 function renderPlan() {
   const history = user.history.map(entry => {
-    const item = workout(entry.id);
     const date = new Date(entry.date).toLocaleString('ru-RU', { dateStyle: 'medium', timeStyle: 'short' });
-    return `<li><a href="#workout/${item.id}">${item.title} · ${item.minutes} мин</a><small>${date}</small></li>`;
+    const duration = entry.minutes == null ? 'время неизвестно' : entry.minutes + ' мин' + (entry.legacy ? ' (по каталогу)' : '');
+    const title = entry.title + ' · ' + duration;
+    const label = entry.available ? `<a href="#workout/${entry.id}">${title}</a>` : `<span>${title}</span>`;
+    return `<li>${label}<small>${date}</small></li>`;
   });
   page.innerHTML = `<div class="narrow"><h1>Мой план</h1>${progress()}
-    <h2>Предстоящие</h2>
-    ${user.plan.length ? user.plan.map(id => row(workout(id))).join('')
+    <h2>Расписание</h2>
+    ${user.plan.length ? user.plan.map(item => row(item)).join('')
       : '<p>Открой программу тренировки и нажми «Добавить в план».</p>'}
     <div class="my-4">${browse}</div>
     <h2>История занятий</h2>
@@ -374,7 +432,7 @@ function renderAuth(register) {
   };
 }
 
-function renderJournal(article) {
+function renderJournal(articles, article) {
   if (article) {
     page.innerHTML = `<article class="reading">
       <a class="back" href="#journal">Журнал</a>
@@ -385,16 +443,22 @@ function renderJournal(article) {
     return;
   }
   page.innerHTML = `<h1>Журнал</h1>
-    <div class="row g-4">${articles.map((item, index) => `<article class="col-md-4">
-      <a href="#journal/${index}">
+    <div class="row g-4">${articles.map(item => `<article class="col-md-4">
+      <a href="#journal/${item.id}">
         <img class="article-photo" src="images/${item.image}.webp" alt="">
         <div class="kicker my-3">${item.topic}</div><h2>${item.title}</h2>
       </a>
-      <p class="mt-3">${item.paragraphs[0]}</p></article>`).join('')}</div>`;
+      <p class="mt-3">${item.lead}</p></article>`).join('')}</div>`;
 }
 
-function navigate() {
-  const [route, id] = location.hash.slice(1).split('/');
+let navigation;
+async function navigate() {
+  const [path, query] = location.hash.slice(1).split('?');
+  const params = new URLSearchParams(query);
+  const [route, id] = path.split('/');
+  navigation?.abort();
+  const controller = navigation = new AbortController();
+  const get = path => api.request(path, 'GET', undefined, controller.signal);
   if (route === 'content' && page.childElementCount) return;
   if (user && ['login', 'register'].includes(route)) {
     location.hash = 'profile';
@@ -407,19 +471,45 @@ function navigate() {
   if (!user && !['login','register'].includes(route)) returnTo = 'workouts';
   page.hidden = false;
   $('#catalog').hidden = true;
-  switch (route) {
-    case 'workout': renderWorkout(workout(id) || workouts[0]); break;
-    case 'plan': renderPlan(); break;
-    case 'saved': renderSaved(); break;
-    case 'profile': renderProfile(); break;
-    case 'login': renderAuth(false); break;
-    case 'register': renderAuth(true); break;
-    case 'journal': renderJournal(articles[Number(id)]); break;
-    default:
-      page.hidden = true;
-      $('#catalog').hidden = false;
-      if (search.value || [...new FormData(filters).values()].some(Boolean)) scheduleSearch();
-      else renderResults(workouts);
+  try {
+    page.textContent = 'Загрузка…';
+    switch (route) {
+      case 'workout': {
+        if (!/^[a-z0-9-]+$/.test(id || '') || id === 'filters') throw { status: 404 };
+        const item = await get('/workouts/' + id);
+        if (controller.signal.aborted) return;
+        renderWorkout(item, params.get('date'));
+        break;
+      }
+      case 'plan': renderPlan(); break;
+      case 'saved': renderSaved(); break;
+      case 'profile': renderProfile(); break;
+      case 'login': renderAuth(false); break;
+      case 'register': renderAuth(true); break;
+      case 'journal': {
+        if (id && !/^\d+$/.test(id)) throw { status: 404 };
+        const data = await get(id ? '/articles/' + id : '/articles');
+        if (controller.signal.aborted) return;
+        if (id) renderJournal(null, data);
+        else renderJournal(data);
+        break;
+      }
+      default:
+        page.hidden = true;
+        $('#catalog').hidden = false;
+        search.value = (params.get('q') || '').slice(0, 120);
+        for (const select of filters.querySelectorAll('select')) {
+          select.value = params.get(select.name) || '';
+          if (!select.value) select.selectedIndex = 0;
+        }
+        scheduleSearch(0, /^[1-9]\d{0,7}$/.test(params.get('page')) ? Number(params.get('page')) : 1);
+    }
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    const missing = route === 'workout' ? 'Тренировка не найдена' : 'Статья не найдена';
+    page.innerHTML = backLink + (error.status === 404 ? `<h1>${missing}</h1>` :
+      '<h1 role="alert">Не удалось загрузить страницу</h1><button class="btn primary">Повторить</button>');
+    if (page.querySelector('button')) page.querySelector('button').onclick = navigate;
   }
   document.title = (page.hidden ? 'Тренировки' : page.querySelector('h1').textContent) + ' · Пульс';
   $('#content').focus({ preventScroll: true });
@@ -434,11 +524,7 @@ async function init() {
   const loading = $('#loading');
   loading.textContent = 'Загружаем тренировки…';
   try {
-    [workouts, articles, user] = await Promise.all([
-      api.request('/workouts'), api.request('/articles'), api.restore()
-    ]);
-    if (!workouts.length) throw new Error('В каталоге пока нет тренировок.');
-    selected = workouts[0];
+    user = await api.restore();
     loading.hidden = true;
     window.addEventListener('hashchange', navigate);
     navigate();
