@@ -30,9 +30,15 @@ export async function personal(method, path) {
   return data
 }
 
+export async function searchWorkouts(params, signal) {
+  const { data } = await server.get('/workouts', { params, signal })
+  if (!Array.isArray(data)) throw new Error('Нет данных каталога')
+  return data
+}
+
 export async function catalog() {
-  const [workouts, articles] = await Promise.all([server.get('/workouts'), server.get('/articles')])
-  return { workouts: workouts.data, articles: articles.data }
+  const [workouts, articles] = await Promise.all([searchWorkouts(), server.get('/articles')])
+  return { workouts, articles: articles.data }
 }
 
 export async function forecast([latitude, longitude], signal) {

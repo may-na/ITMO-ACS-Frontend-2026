@@ -41,6 +41,31 @@ test('Пульс — API и авторизация', async t => {
     assert.equal((await request('/articles')).length, 3);
     assert.equal((await request('/workouts/start')).minutes, 20);
   });
+  await t.test('Поиск по названию, типу и инвентарю без учёта регистра и ё', async () => {
+    const ids = async q => (await request('/workouts?' + new URLSearchParams({ q }))).map(w => w.id);
+    assert.deepEqual(await ids('  ЛЕГКИЙ  '), ['start']);
+    assert.deepEqual(await ids('гантели'), ['strength', 'back']);
+    assert.deepEqual(await ids('подготовка'), ['start']);
+  });
+  await t.test('Границы длительности и совместное применение фильтров', async () => {
+    const ids = async params => (await request('/workouts?' + new URLSearchParams(params))).map(w => w.id);
+    assert.deepEqual(await ids({ duration: 'short' }), ['start']);
+    assert.deepEqual(await ids({ duration: 'medium' }), ['cardio', 'stretch']);
+    assert.deepEqual(await ids({ duration: 'long' }), ['strength', 'back']);
+    const params = { type: 'Силовая' };
+    assert.deepEqual(await ids(params), ['strength', 'back']);
+    params.level = 'Средний';
+    assert.deepEqual(await ids(params), ['strength']);
+    assert.deepEqual(await ids({ ...params, q: 'гантели', duration: 'long' }), ['strength']);
+    assert.deepEqual(await ids({ ...params, q: 'кардио' }), []);
+    assert.deepEqual(await ids({ ...params, duration: 'short' }), []);
+    assert.equal((await request('/workouts')).length, 5);
+  });
+  await t.test('Некорректные запросы к каталогу', async () => {
+    for (const query of ['duration=hour', 'q=a&q=b', 'other=1', 'q=' + 'x'.repeat(121)]) {
+      await request('/workouts?' + query, 'GET', null, null, 400);
+    }
+  });
   await t.test('Закрытые данные недоступны гостю', async () => {
     await request('/me', 'GET', null, null, 401);
     await request('/me/plan/start', 'PUT', null, null, 401);
